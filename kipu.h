@@ -1,6 +1,4 @@
-//
-// Created by Адам on 22.01.2026.
-//
+
 
 #ifndef KIPU_H
 #define KIPU_H
