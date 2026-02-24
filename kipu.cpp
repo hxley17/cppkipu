@@ -9,12 +9,12 @@
 #include <ranges>
 #include <vector>
 #include <sstream>
-#include <unordered_set>
 #include <unordered_map>
 
 
 
-///Test1
+/// <!!> - Этот символ означает, что это часть кода стоит изучить и понять как он работает для повторной работы с ним
+
 
 // Конструктор открывающая файл
 kipu_read::kipu_read(std::string file_name) {
@@ -109,15 +109,30 @@ void kipu_read::parse_file() {
 }
 
 // Получение значение при вводе элемента
-std::string kipu_read::set(std::string name) {
+std::string kipu_read::get_element(std::string name) {
+
 
     if (!values.empty()) {
-        return values[name];
+
+        /// <!!> Правильный вывод значения
+        /// unordered_map является хэш-таблицей который не имеет упорядоченные элементы
+        /// .find() метод для нахождения ключа, если ключа нет, то возвращает unordered_map.end()
+        /// .end()  метод который указывает элемент после последнего элемента таблицы, проще говоря элемент "не найдено"
+
+        // Создаем переменную it который ищет по ключу name и возвращает значение
+        auto it = values.find(name);
+
+        // Если ключ не существует, то выводит ошибку
+        if (it == values.end()) {
+            throw "Element not found";
+        }
+        return it->second;
     }
 
     return "Nan";
 
 }
+
 
 std::string kipu_read::type_value(const std::string name) {
 
